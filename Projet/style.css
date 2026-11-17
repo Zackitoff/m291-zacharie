@@ -859,25 +859,6 @@ main {
   gap: var(--space-3);
 }
 
-/* ---------- Formulaire de contact (e3-4) ---------- */
-.contact {
-  margin-top: var(--space-5);
-}
-
-.contact h2 {
-  margin-bottom: var(--space-3);
-  font: 800 21px var(--font-titre);
-}
-
-.confirmation {
-  padding: 10px 12px;
-  border-left: 5px solid var(--color-green);
-  border-radius: var(--radius-btn);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-weight: 700;
-}
-
 /* ---------- Dialogue de confirmation & toast ---------- */
 dialog {
   width: calc(100% - 36px);

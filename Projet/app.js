@@ -69,9 +69,9 @@ fetch('data.json')
 function chargerLocal() {
   try {
     const brut = localStorage.getItem(CLE_STOCKAGE);
-    if (brut) return { ajouts: [], modifs: {}, supprimes: [], messages: [], ...JSON.parse(brut) };
+    if (brut) return { ajouts: [], modifs: {}, supprimes: [], ...JSON.parse(brut) };
   } catch (e) { /* stockage indisponible : on part de data.json seul */ }
-  return { ajouts: [], modifs: {}, supprimes: [], messages: [] };
+  return { ajouts: [], modifs: {}, supprimes: [] };
 }
 
 function sauver() {
@@ -454,29 +454,6 @@ form.addEventListener('submit', (e) => {
     location.hash = '#/';
     toast(`Fiche « ${it.nom} » ajoutée`);
   }
-});
-
-// ---------- Formulaire de contact (e3-4) ----------
-const formulaireContact = $('form-contact');
-
-formulaireContact.addEventListener('submit', function (event) {
-  event.preventDefault();
-
-  const nom = $('contact-nom').value.trim();
-  const message = $('contact-message').value.trim();
-  if (nom.length === 0 || message.length === 0) {
-    $('confirmation').hidden = true;
-    return; // les champs sont marqués required : le navigateur prévient déjà
-  }
-
-  local.messages.push({ nom, message, date: new Date().toISOString() });
-  sauver();
-  formulaireContact.reset();
-  $('confirmation').hidden = false;
-});
-
-formulaireContact.addEventListener('input', function () {
-  $('confirmation').hidden = true;
 });
 
 window.addEventListener('hashchange', () => { fermerMenu(); route(); });
