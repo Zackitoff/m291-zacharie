@@ -22,6 +22,7 @@ let tousLesLieux = [];
 let fichiersData = [];
 let chargementFini = false;
 let local = chargerLocal();
+const champRecherche = document.getElementById('recherche');
 let recherche = '';
 let filtre = 'tous';
 let tri = 0;
@@ -149,16 +150,22 @@ function route() {
   $('titre-jp').textContent = TITRES[ecran].jp;
   $('sceau').textContent = TITRES[ecran].sceau;
   document.title = ecran === 'liste' ? 'Spinji Stock — Collection Lego Ninjago' : TITRES[ecran].titre + ' — Spinji Stock';
-  if (vue === 'liste') afficherLieux();
+  if (vue === 'liste') appliquerFiltres();
   window.scrollTo(0, 0);
 }
 
 // ---------- Liste ----------
+// Enlève les accents et met en minuscules : « zane » trouve aussi « Zané ».
+function simplifier(texte) {
+  return texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// La recherche porte sur deux étiquettes : nom et numero.
 function visibles() {
-  const q = recherche.trim().toLowerCase();
+  const texte = simplifier(recherche.trim());
   let liste = tousLesLieux.filter((it) =>
     (filtre === 'tous' || (filtre === 'vendre') === it.aVendre) &&
-    (!q || (it.nom + ' ' + (it.numero || '')).toLowerCase().includes(q)));
+    (simplifier(it.nom).includes(texte) || simplifier(it.numero || '').includes(texte)));
   if (tri === 0) liste = [...liste].sort((a, b) => b.dateAjout.localeCompare(a.dateAjout) || b.id - a.id);
   if (tri === 1) liste = [...liste].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
   if (tri === 2) liste = [...liste].sort((a, b) => b.prix - a.prix);
@@ -193,8 +200,8 @@ function fabriquerCarte(it) {
   return li;
 }
 
-function afficherLieux() {
-  const liste = visibles();
+// Montre une carte par fiche de la liste qu'on lui donne.
+function afficherLieux(liste) {
   const n = tousLesLieux.length;
   $('compteur').textContent = n + (n > 1 ? ' fiches' : ' fiche');
   conteneur.replaceChildren(...liste.map(fabriquerCarte));
@@ -220,16 +227,21 @@ function afficherLieux() {
   });
 }
 
+// Recalcule la liste selon le texte tapé, le filtre et le tri, puis l'affiche.
+function appliquerFiltres() {
+  afficherLieux(visibles());
+}
+
 function fermerMenu() {
   $('menu-filtre').hidden = true;
   $('btn-filtre').setAttribute('aria-expanded', 'false');
 }
 
 $('form-recherche').addEventListener('submit', (e) => e.preventDefault());
-$('recherche').addEventListener('input', (e) => { recherche = e.target.value; afficherLieux(); });
-$('effacer-recherche').addEventListener('click', () => { recherche = ''; $('recherche').value = ''; afficherLieux(); $('recherche').focus(); });
-$('btn-tout-effacer').addEventListener('click', () => { recherche = ''; filtre = 'tous'; $('recherche').value = ''; afficherLieux(); });
-$('btn-tri').addEventListener('click', () => { tri = (tri + 1) % 3; fermerMenu(); afficherLieux(); });
+champRecherche.addEventListener('input', () => { recherche = champRecherche.value; appliquerFiltres(); });
+$('effacer-recherche').addEventListener('click', () => { recherche = ''; champRecherche.value = ''; appliquerFiltres(); champRecherche.focus(); });
+$('btn-tout-effacer').addEventListener('click', () => { recherche = ''; filtre = 'tous'; champRecherche.value = ''; appliquerFiltres(); });
+$('btn-tri').addEventListener('click', () => { tri = (tri + 1) % 3; fermerMenu(); appliquerFiltres(); });
 $('btn-filtre').addEventListener('click', () => {
   const ouvert = $('menu-filtre').hidden;
   $('menu-filtre').hidden = !ouvert;
@@ -240,7 +252,7 @@ $('menu-filtre').addEventListener('click', (e) => {
   if (!bouton) return;
   filtre = bouton.dataset.filtre;
   fermerMenu();
-  afficherLieux();
+  appliquerFiltres();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermerMenu(); });
 
@@ -450,7 +462,7 @@ form.addEventListener('submit', (e) => {
     recherche = '';
     filtre = 'tous';
     tri = 0;
-    $('recherche').value = '';
+    champRecherche.value = '';
     location.hash = '#/';
     toast(`Fiche « ${it.nom} » ajoutée`);
   }
