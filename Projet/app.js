@@ -321,12 +321,12 @@ $('btn-confirmer').addEventListener('click', () => {
 // ---------- Formulaire (ajout / modification) ----------
 const form = $('form-fiche');
 
-function statutCourant() {
-  return form.elements.statut.value;
+function estAVendre() {
+  return form.elements.aVendre.value === 'true';
 }
 
 function majPrix() {
-  const vendre = statutCourant() === 'vendre';
+  const vendre = estAVendre();
   $('champ-prix').disabled = !vendre;
   $('aide-prix').hidden = vendre || !$('erreur-prix').hidden;
 }
@@ -355,7 +355,7 @@ function majPhoto() {
 }
 
 function effacerErreurs() {
-  $('resume-erreurs').hidden = true;
+  $('erreurs').hidden = true;
   ['nom', 'prix'].forEach((c) => {
     $('erreur-' + c).hidden = true;
     $('champ-' + c).removeAttribute('aria-invalid');
@@ -369,7 +369,7 @@ function preparerFormulaire(it) {
   $('champ-num').value = it ? it.numero : '';
   $('champ-prix').value = it && it.aVendre ? it.prix : '';
   $('champ-notes').value = it ? it.notes : '';
-  form.elements.statut.value = it && it.aVendre ? 'vendre' : 'gardee';
+  form.elements.aVendre.value = it && it.aVendre ? 'true' : 'false';
   photoForm = it ? it.photo || null : null;
   $('btn-enregistrer').textContent = it ? 'Mettre à jour' : 'Enregistrer';
   majPhoto();
@@ -409,42 +409,49 @@ $('champ-fichier').addEventListener('change', async (e) => {
   if (data) { photoForm = data; majPhoto(); }
   e.target.value = '';
 });
-form.addEventListener('change', (e) => { if (e.target.name === 'statut') majPrix(); });
+form.addEventListener('change', (e) => { if (e.target.name === 'aVendre') majPrix(); });
 $('champ-nom').addEventListener('input', () => { $('erreur-nom').hidden = true; $('champ-nom').removeAttribute('aria-invalid'); });
 $('champ-prix').addEventListener('input', () => { $('erreur-prix').hidden = true; $('champ-prix').removeAttribute('aria-invalid'); majPrix(); });
 $('btn-reinit').addEventListener('click', () => preparerFormulaire(editId ? tousLesLieux.find((i) => i.id === editId) : null));
 
 form.addEventListener('submit', (e) => {
+  // Sans preventDefault, le navigateur recharge la page et le formulaire se vide.
   e.preventDefault();
   effacerErreurs();
-  const nom = $('champ-nom').value.trim();
-  const vendre = statutCourant() === 'vendre';
-  let prix = 0;
-  let erreurs = 0;
 
-  if (!nom) { erreurChamp('nom', 'Le nom est obligatoire.'); erreurs++; }
-  if (vendre) {
-    const brut = $('champ-prix').value.replace(',', '.').trim();
-    prix = parseFloat(brut);
-    if (!brut) { erreurChamp('prix', 'Indique un prix estimé en CHF.'); erreurs++; }
-    else if (isNaN(prix) || prix <= 0 || !/^\d+(\.\d{1,2})?$/.test(brut)) { erreurChamp('prix', 'Prix invalide (ex. 12.50).'); erreurs++; }
+  const donnees = new FormData(form);
+  const nom = donnees.get('nom').trim();
+  const vendre = donnees.get('aVendre') === 'true';
+  // Le champ prix est désactivé quand la fiche est gardée : FormData ne le donne alors pas.
+  const brut = (donnees.get('prix') || '').replace(',', '.').trim();
+  const prix = parseFloat(brut);
+
+  // Deux règles, chacune avec une phrase que la personne comprend.
+  const erreurs = [];
+  if (nom.length < 2) {
+    erreurs.push('Le nom doit avoir au moins 2 caractères.');
+    erreurChamp('nom', erreurs[erreurs.length - 1]);
+  }
+  if (vendre && !(prix > 0 && /^\d+(\.\d{1,2})?$/.test(brut))) {
+    erreurs.push('Indique un prix en CHF, par exemple 12.50.');
+    erreurChamp('prix', erreurs[erreurs.length - 1]);
   }
   majPrix();
 
-  if (erreurs) {
-    const resume = $('resume-erreurs');
-    resume.textContent = `${erreurs} champ${erreurs > 1 ? 's' : ''} à corriger avant d'enregistrer.`;
-    resume.hidden = false;
+  if (erreurs.length > 0) {
+    const zoneErreurs = $('erreurs');
+    zoneErreurs.textContent = 'Erreur : ' + erreurs.join(' ');
+    zoneErreurs.hidden = false;
     form.querySelector('[aria-invalid="true"]').focus();
     return;
   }
 
   const modif = {
     nom,
-    numero: $('champ-num').value.trim(),
+    numero: donnees.get('numero').trim(),
     aVendre: vendre,
     prix: vendre ? prix : 0,
-    notes: $('champ-notes').value.trim(),
+    notes: donnees.get('notes').trim(),
     photo: photoForm
   };
 

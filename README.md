@@ -10,3 +10,6 @@ Zacharie Filipetto, alias Zackito, étudiant en 3e année de médiamatique au CP
 
 ## Comment me trouver
 - GitHub : Zackitoff
+
+## Spinji Stock (dossier `Projet/`)
+Les fiches ajoutées par le formulaire restent dans le navigateur de la personne (localStorage) : il n'y a pas de serveur pour les enregistrer. Elles s'affichent par-dessus celles de `data.json`, mais ne sont pas partagées entre appareils.

@@ -697,12 +697,12 @@ main {
   opacity: 0;
 }
 
-.segments label:has(input[value="vendre"]:checked) {
+.segments label:has(input[value="true"]:checked) {
   background: var(--color-primary);
   color: var(--color-ink);
 }
 
-.segments label:has(input[value="gardee"]:checked) {
+.segments label:has(input[value="false"]:checked) {
   background: var(--color-green);
   color: var(--color-ink);
 }
