@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S12-AV2 — Filtres croisés</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 24px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input[type="search"], select { width: 100%; padding: 10px; font-size: 1rem; }
+    input[type="range"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Filtres croisés</h1>
+
+  <label for="texte">Mot-clé</label>
+  <input type="search" id="texte" autocomplete="off">
+
+  <label for="tag">Catégorie</label>
+  <select id="tag">
+    <option value="tous">Toutes</option>
+    <option value="lac">Lac</option>
+    <option value="restaurant">Restaurant</option>
+    <option value="musée">Musée</option>
+  </select>
+
+  <label for="prix-max">Prix maximum : <span id="prix-valeur">50 CHF</span></label>
+  <input type="range" id="prix-max" min="0" max="100" step="1" value="50">
+
+  <p id="compte" role="status"></p>
+  <ul id="resultats"></ul>
+
+  <script src="filtres-croises.js"></script>
+</body>
+</html>
