@@ -941,13 +941,6 @@ dialog p {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
 /* ---------- S09-AV2 : thème dynamique avec :has(), sans JS ---------- */
 .carte:has(.toggle-favori:checked) {
   background: var(--color-favori-bg);
@@ -956,4 +949,55 @@ dialog p {
 
 .carte:has(.toggle-favori:checked) .favori {
   color: var(--color-primary);
+}
+
+/* ---------- S13 : trois micro-interactions utiles ---------- */
+
+/* 1. Les boutons répondent : « ceci se clique, je vous ai entendu ». */
+.btn {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Le halo n'existe que si l'appareil sait survoler (pas de halo collé sur un téléphone). */
+@media (hover: hover) {
+  .btn:hover {
+    box-shadow: 0 0 0 4px oklch(0.8 0.1 80 / 0.35);
+  }
+}
+
+/* 2. Les cartes arrivent en fondu : « la liste a changé ». */
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.carte {
+  animation: apparaitre 0.25s ease-out;
+}
+
+/* 3. Les erreurs du formulaire apparaissent en fondu : « regardez ici, il y a quelque chose à corriger ». */
+#erreurs:not(:empty) {
+  animation: apparaitre 0.25s ease-out;
+}
+
+/* Si l'appareil demande moins de mouvement, on coupe les trois.
+   Ce bloc reste tout à la fin : à force égale, la dernière règle gagne. */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .carte {
+    animation: none;
+  }
+
+  #erreurs:not(:empty) {
+    animation: none;
+  }
 }
