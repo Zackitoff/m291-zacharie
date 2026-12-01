@@ -181,19 +181,21 @@ function fabriquerCarte(it) {
   const lien = el('a', 'carte-lien', it.nom);
   lien.href = '#/fiche/' + it.id;
   titre.append(lien);
-  corps.append(
-    titre,
-    badge(it),
-    el('p', 'prix' + (it.aVendre ? ' prix-vendre' : ''), prixLabel(it)),
-    el('p', 'notes-courtes', it.notes || 'Aucune note.')
-  );
+  // Sur la carte : le nom, le statut et (si à vendre) le prix. Les notes sont sur la fiche.
+  const meta = el('div', 'carte-meta');
+  meta.append(badge(it));
+  if (it.aVendre) {
+    meta.append(el('p', 'prix prix-vendre', prixLabel(it)));
+  }
+  corps.append(titre, meta);
 
   const etiquette = el('label', 'favori');
   const caseFavori = el('input', 'toggle-favori');
   caseFavori.type = 'checkbox';
   caseFavori.checked = it.favori;
   caseFavori.dataset.id = it.id;
-  etiquette.append(caseFavori, ' Favori');
+  etiquette.title = 'Favori';
+  etiquette.append(caseFavori, el('span', 'sr-only', 'Favori'));
 
   carte.append(blocPhoto(it, 'carte-photo', 'photo', ''), corps, etiquette);
   li.append(carte);

@@ -13,20 +13,20 @@
 @container carte (min-width: 400px) {
   .carte {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
   }
 
   .carte-photo {
-    height: 130px;
-    grid-row: span 2;
+    height: 120px;
   }
 
   .carte-nom {
-    padding-right: 0;
+    padding-right: 44px;
   }
 
   .favori {
-    grid-column: 2;
+    top: 10px;
+    right: 10px;
   }
 }
