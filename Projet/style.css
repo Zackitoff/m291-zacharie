@@ -81,7 +81,7 @@ a {
 
 .contenu {
   width: 100%;
-  max-width: 480px; /* largeur d'un téléphone, même sur ordinateur */
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-3);
 }
@@ -272,78 +272,64 @@ a {
   background: transparent;
 }
 
-/* ---------- Filtres ---------- */
+/* ---------- Filtres et tri ---------- */
 .barre-outils {
-  position: relative;
   display: flex;
+  flex-direction: column;
   gap: 10px;
   padding-top: 14px;
   padding-bottom: var(--space-1);
 }
 
-.barre-outils .btn {
-  min-height: 44px;
-  font: 700 14px var(--font-sans);
-}
-
-.btn-filtre {
-  flex: none;
-  border-color: transparent;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.btn-filtre:hover {
-  background: var(--color-primary-hover);
-}
-
-.btn-tri {
-  flex: 1;
-  min-width: 0;
-  border-color: var(--color-border);
-  background: var(--color-surface);
-}
-
-.btn-tri span {
-  color: var(--color-primary);
-}
-
-.menu-filtre {
-  position: absolute;
-  top: 64px;
-  left: var(--space-3);
-  z-index: 6;
-  min-width: 200px;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
+/* Les trois filtres sont toujours visibles : le choix en cours est en or. */
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-btn);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 0 14px 34px oklch(0 0 0 / 0.45);
+  background: var(--color-field);
 }
 
-.menu-filtre button {
-  width: 100%;
+.filtre {
   min-height: 44px;
-  padding: 0 12px;
   border: none;
   border-radius: 2px;
   background: transparent;
-  color: var(--color-ink);
-  font: 700 15px var(--font-sans);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  color: var(--color-text-muted);
+  font: 700 14px var(--font-sans);
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.menu-filtre button[aria-checked="true"] {
-  background: oklch(0.86 0.05 85);
+.filtre:hover {
+  color: var(--color-text);
 }
 
-.menu-filtre .coche {
-  color: var(--color-danger);
+.filtre[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.tri {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 700 14px var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+.tri select {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
 }
 
 /* ---------- Grille de cartes (mobile first) ---------- */
@@ -931,15 +917,204 @@ dialog p {
   border-top: 1px solid var(--color-gold-line);
 }
 
-/* ---------- Bureau (≥ 768px) ---------- */
+/* ---------- Boutons d'action ---------- */
+.btn-danger {
+  border-color: oklch(0.7 0.15 33);
+  color: oklch(0.85 0.1 40);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: oklch(0.97 0.02 85);
+}
+
+.actions-form {
+  display: flex;
+  gap: 12px;
+}
+
+.actions-form .btn {
+  flex: 1;
+  min-height: 50px;
+}
+
+.actions-form .btn-or {
+  flex: 2;
+}
+
+.btn-lien {
+  background: transparent;
+}
+
+/* Sur téléphone, « Ajouter » est un bouton rond toujours à portée du pouce. */
+.btn-ajouter-haut {
+  display: none;
+}
+
+.fab {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-ink);
+  font: 800 17px var(--font-titre);
+  text-decoration: none;
+  box-shadow: 0 6px 18px oklch(0 0 0 / 0.45);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab span {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.fab:hover {
+  background: var(--color-primary-hover);
+}
+
+main {
+  padding-bottom: 96px;
+}
+
+.toast {
+  bottom: 84px;
+}
+
+/* ---------- Tablette (≥ 600px) : deux colonnes ---------- */
+@media (min-width: 600px) {
+  .cartes-grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .carte-photo {
+    height: 140px;
+  }
+
+  .barre-outils {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filtres {
+    width: 360px;
+  }
+
+  .tri select {
+    flex: none;
+    min-width: 190px;
+  }
+}
+
+/* ---------- Bureau (≥ 768px) : en-tête sur une ligne, écrans en deux colonnes ---------- */
 @media (min-width: 768px) {
-  /* Mise en page volontairement identique au mobile : colonne unique de 480px */
+  .contenu {
+    padding-inline: var(--space-4);
+  }
+
+  .entete .contenu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 1.2fr);
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+
   .entete h1 {
-    font-size: 28px;
+    font-size: 32px;
+  }
+
+  .btn-ajouter-haut {
+    display: inline-flex;
+  }
+
+  .fab {
+    display: none;
+  }
+
+  main {
+    padding-bottom: var(--space-5);
+  }
+
+  .toast {
+    bottom: var(--space-4);
+  }
+
+  .entete .btn-pleine {
+    width: auto;
+    justify-self: end;
+    padding-inline: 24px;
   }
 
   .vue-etroite {
+    max-width: 880px;
     padding-top: var(--space-4);
+  }
+
+  /* Fiche : la photo à gauche, les informations à droite. */
+  .fiche {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-4);
+  }
+
+  .fiche > :not(.fiche-photo) {
+    grid-column: 2;
+  }
+
+  .fiche .badge {
+    justify-self: start;
+  }
+
+  .fiche-photo {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    height: 340px;
+  }
+
+  /* Formulaire : la photo à gauche, les champs à droite. */
+  .formulaire {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+
+  .formulaire > :not(#zone-photo) {
+    grid-column: 2;
+  }
+
+  #zone-photo {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+  }
+
+  .formulaire .btn-lien {
+    justify-self: start;
+    padding-inline: 0;
+  }
+}
+
+/* ---------- Grand écran : trois puis quatre colonnes ---------- */
+@media (min-width: 900px) {
+  .cartes-grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .cartes-grille {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

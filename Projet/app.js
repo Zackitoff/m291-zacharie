@@ -12,8 +12,6 @@ const TITRES = {
   fiche: { titre: 'Minifig', jp: '人形詳細', sceau: '詳' }
 };
 
-const TRIS = ['Récents', 'A–Z', 'Prix'];
-const FILTRES = { tous: 'Tous', vendre: 'À vendre', gardee: 'Gardées' };
 
 const conteneur = document.getElementById('liste-cartes');
 const zoneEtat = document.getElementById('etat');
@@ -220,12 +218,9 @@ function afficherLieux(liste) {
     $('texte-aucun-resultat').textContent = `Rien ne correspond à « ${recherche} »${astuce}.`;
   }
   $('effacer-recherche').hidden = !recherche;
-  $('libelle-filtre').textContent = FILTRES[filtre];
-  $('libelle-tri').textContent = '· ' + TRIS[tri];
-  document.querySelectorAll('#menu-filtre button').forEach((b) => {
-    const actif = b.dataset.filtre === filtre;
-    b.setAttribute('aria-checked', actif);
-    b.querySelector('.coche').textContent = actif ? '✓' : '';
+  $('tri').value = tri;
+  document.querySelectorAll('.filtre').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.filtre === filtre);
   });
 }
 
@@ -234,29 +229,14 @@ function appliquerFiltres() {
   afficherLieux(visibles());
 }
 
-function fermerMenu() {
-  $('menu-filtre').hidden = true;
-  $('btn-filtre').setAttribute('aria-expanded', 'false');
-}
-
 $('form-recherche').addEventListener('submit', (e) => e.preventDefault());
 champRecherche.addEventListener('input', () => { recherche = champRecherche.value; appliquerFiltres(); });
 $('effacer-recherche').addEventListener('click', () => { recherche = ''; champRecherche.value = ''; appliquerFiltres(); champRecherche.focus(); });
 $('btn-tout-effacer').addEventListener('click', () => { recherche = ''; filtre = 'tous'; champRecherche.value = ''; appliquerFiltres(); });
-$('btn-tri').addEventListener('click', () => { tri = (tri + 1) % 3; fermerMenu(); appliquerFiltres(); });
-$('btn-filtre').addEventListener('click', () => {
-  const ouvert = $('menu-filtre').hidden;
-  $('menu-filtre').hidden = !ouvert;
-  $('btn-filtre').setAttribute('aria-expanded', ouvert);
+$('tri').addEventListener('change', (e) => { tri = Number(e.target.value); appliquerFiltres(); });
+document.querySelectorAll('.filtre').forEach((bouton) => {
+  bouton.addEventListener('click', () => { filtre = bouton.dataset.filtre; appliquerFiltres(); });
 });
-$('menu-filtre').addEventListener('click', (e) => {
-  const bouton = e.target.closest('button[data-filtre]');
-  if (!bouton) return;
-  filtre = bouton.dataset.filtre;
-  fermerMenu();
-  appliquerFiltres();
-});
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermerMenu(); });
 
 // Le style de la carte favorite est géré en CSS (:has) : on ne fait que sauvegarder.
 conteneur.addEventListener('change', (e) => {
@@ -477,4 +457,4 @@ form.addEventListener('submit', (e) => {
   }
 });
 
-window.addEventListener('hashchange', () => { fermerMenu(); route(); });
+window.addEventListener('hashchange', route);

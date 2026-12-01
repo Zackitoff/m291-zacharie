@@ -30,15 +30,15 @@
             <input type="search" id="recherche" placeholder="Rechercher une minifig" autocomplete="off">
             <button type="button" class="btn-effacer" id="effacer-recherche" aria-label="Effacer la recherche" hidden>✕</button>
           </form>
-          <a href="#/ajout" class="btn btn-or">+ Ajouter</a>
+          <a href="#/ajout" class="btn btn-or btn-ajouter-haut">+ Ajouter</a>
         </div>
 
         <div data-vues="ajout" hidden>
-          <button type="submit" form="form-fiche" class="btn btn-or btn-pleine" id="btn-enregistrer">Enregistrer</button>
+          <a href="#/" class="btn btn-pleine btn-retour">← Annuler</a>
         </div>
 
         <div data-vues="fiche" hidden>
-          <a href="#/" class="btn btn-pleine">← Retour</a>
+          <a href="#/" class="btn btn-pleine btn-retour">← Retour à la liste</a>
         </div>
       </nav>
     </div>
@@ -48,15 +48,18 @@
     <!-- Écran 1 : liste -->
     <section id="vue-liste" data-vues="liste" aria-labelledby="titre-ecran">
       <div class="barre-outils">
-        <button type="button" class="btn btn-filtre" id="btn-filtre" aria-haspopup="true" aria-expanded="false" aria-controls="menu-filtre">
-          <span id="libelle-filtre">Tous</span> <span aria-hidden="true" style="font-size:10px">▾</span>
-        </button>
-        <button type="button" class="btn btn-tri" id="btn-tri">⇅ Trier <span id="libelle-tri">· Récents</span></button>
-        <ul class="menu-filtre" id="menu-filtre" hidden>
-          <li><button type="button" data-filtre="tous" aria-checked="true" role="menuitemradio">Tous <span class="coche" aria-hidden="true">✓</span></button></li>
-          <li><button type="button" data-filtre="vendre" aria-checked="false" role="menuitemradio">À vendre <span class="coche" aria-hidden="true"></span></button></li>
-          <li><button type="button" data-filtre="gardee" aria-checked="false" role="menuitemradio">Gardées <span class="coche" aria-hidden="true"></span></button></li>
-        </ul>
+        <div class="filtres" role="group" aria-label="Filtrer par statut">
+          <button type="button" class="filtre" data-filtre="tous" aria-pressed="true">Tous</button>
+          <button type="button" class="filtre" data-filtre="vendre" aria-pressed="false">À vendre</button>
+          <button type="button" class="filtre" data-filtre="gardee" aria-pressed="false">Gardées</button>
+        </div>
+        <label class="tri" for="tri">Trier par
+          <select id="tri">
+            <option value="0">Plus récentes</option>
+            <option value="1">Nom (A–Z)</option>
+            <option value="2">Prix (du plus haut)</option>
+          </select>
+        </label>
       </div>
 
       <p id="etat" class="etat-message" role="status"></p>
@@ -109,18 +112,21 @@
           <label for="champ-notes">Notes</label>
           <textarea id="champ-notes" name="notes" rows="2" placeholder="État, accessoires, provenance…"></textarea>
         </div>
-      </form>
 
-      <button type="button" class="btn btn-pleine" id="btn-reinit">Réinitialiser</button>
-      <a href="#/" class="btn btn-lien">← Retour à la liste</a>
+        <div class="actions-form">
+          <button type="submit" class="btn btn-or" id="btn-enregistrer">Enregistrer</button>
+          <a href="#/" class="btn">Annuler</a>
+        </div>
+        <button type="button" class="btn btn-lien" id="btn-reinit">Réinitialiser le formulaire</button>
+      </form>
     </section>
 
     <!-- Écran 3 : fiche -->
     <section id="vue-fiche" data-vues="fiche" class="vue-etroite" aria-labelledby="titre-ecran" hidden>
       <article class="fiche" id="fiche-contenu"></article>
       <div class="actions-fiche">
-        <a href="#/" class="btn" id="lien-modifier">Modifier</a>
-        <button type="button" class="btn btn-rouge" id="btn-supprimer">Supprimer</button>
+        <a href="#/" class="btn btn-or" id="lien-modifier">Modifier</a>
+        <button type="button" class="btn btn-danger" id="btn-supprimer">Supprimer</button>
       </div>
     </section>
   </main>
@@ -136,6 +142,8 @@
     </dialog>
     <p class="toast" id="toast" role="status" hidden></p>
   </aside>
+
+  <a href="#/ajout" class="fab" data-vues="liste"><span aria-hidden="true">+</span> Ajouter</a>
 
   <footer class="pied">
     <p>© 2026 Zacharie · Spinji Stock · données 100 % inventées, stockées localement</p>
