@@ -110,11 +110,13 @@ function badge(it) {
   return el('p', 'badge' + (it.aVendre ? ' badge-vendre' : ''), it.aVendre ? 'À vendre' : 'Gardée');
 }
 
+// La photo ajoutée par la personne passe avant l'image fournie avec le site (étiquette image).
 function blocPhoto(it, classe, texteVide, alt) {
   const bloc = el('div', classe);
-  if (it.photo) {
+  const source = it.photo || it.image;
+  if (source) {
     const img = el('img');
-    img.src = it.photo;
+    img.src = source;
     img.alt = alt;
     bloc.append(img);
   } else {
