@@ -329,4 +329,48 @@
     "favori": false,
     "dateAjout": "2026-11-13"
   },
+  {
+    "id": 31,
+    "nom": "Jay – ZX",
+    "numero": "njo411 · 70751",
+    "aVendre": true,
+    "prix": 6.5,
+    "notes": "Éclairs un peu usés.",
+    "image": "images/jay-zx.webp",
+    "favori": false,
+    "dateAjout": "2026-11-14"
+  },
+  {
+    "id": 32,
+    "nom": "Zane – Nindroïde",
+    "numero": "njo411 · 70737",
+    "aVendre": false,
+    "prix": 12,
+    "notes": "Jamais joué.",
+    "image": "images/zane-nindroide.webp",
+    "favori": false,
+    "dateAjout": "2026-11-15"
+  },
+  {
+    "id": 33,
+    "nom": "Jay – Prime Empire",
+    "numero": "njo812 · 71712",
+    "aVendre": true,
+    "prix": 11,
+    "notes": "Casque blanc et deux sabres jaune fluo.",
+    "image": "images/jay-prime-empire.webp",
+    "favori": false,
+    "dateAjout": "2026-11-16"
+  },
+  {
+    "id": 34,
+    "nom": "Nya – Ninja noir",
+    "numero": "njo530 · 70657",
+    "aVendre": false,
+    "prix": 17,
+    "notes": "Deux sabres dans le dos, très bon état.",
+    "image": "images/nya-ninja-noir.webp",
+    "favori": false,
+    "dateAjout": "2026-11-17"
+  },
 ]
